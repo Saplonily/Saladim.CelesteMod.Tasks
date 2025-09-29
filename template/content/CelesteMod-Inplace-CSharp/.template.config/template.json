@@ -1,0 +1,101 @@
+{
+    "$schema": "http://json.schemastore.org/template",
+    "author": "Saplonily",
+    "classifications": [
+        "Celeste"
+    ],
+    "identity": "Saladim.CelesteMod.Inplace",
+    "name": "Celeste Mod (Inplace)",
+    "shortName": "sapcelestemodi",
+    "sourceName": "MyCelesteMod",
+    "preferNameDirectory": true,
+    "defaultName": "CelesteHelper1",
+    "tags": {
+        "language": "C#",
+        "type": "project"
+    },
+    "symbols": {
+        "UseDotNet8":{
+            "type": "parameter",
+            "datatype":"bool",
+            "defaultValue": "true",
+            "displayName": "Target Everest 5577+",
+            "description": "Target Everest 5577+ which uses .NET 8."
+        },
+        "IncludeSession": {
+            "type": "parameter",
+            "dataType": "bool",
+            "defaultValue": "false",
+            "displayName": "Include module session",
+            "description": "Includes a blank EverestModuleSession class and configures the module to look for it."
+        },
+        "IncludeSettings": {
+            "type": "parameter",
+            "dataType": "bool",
+            "defaultValue": "false",
+            "displayName": "Include module settings",
+            "description": "Includes a blank EverestModuleSettings class and configures the module to look for it."
+        },
+        "IncludeSaveData": {
+            "type": "parameter",
+            "dataType": "bool",
+            "defaultValue": "false",
+            "displayName": "Include module save data",
+            "description": "Includes a blank EverestModuleSaveData class and configures the module to look for it."
+        },
+        "ModInitialVersion": {
+            "type": "parameter",
+            "dataType": "string",
+            "replaces": "$(TemplateModInitialVersion)",
+            "defaultValue": "0.1.0",
+            "displayName": "Mod initial version",
+            "description": "Default mod version that will be used in everest.yaml."
+        },
+        "UsePublicizer": {
+            "type": "parameter",
+            "dataType": "bool",
+            "defaultValue": "true",
+            "displayName": "Use publicizer",
+            "description": "Whether to use the publicized Celeste assembly."
+        },
+        "UseAnalyzer": {
+            "type": "parameter",
+            "dataType": "bool",
+            "defaultValue": "true",
+            "displayName": "Use analyzer",
+            "description": "Whether to use the celeste mod analyzer. A Roslyn analyzer for Celeste mods."
+        }
+    },
+    "sources": [
+        {
+            "exclude": [
+                ".template.config/**",
+                ".vs/**"
+            ],
+            "copyOnly": [
+                "Source/CelesteMod.props",
+                "Source/CelesteMod.targets"
+            ],
+            "modifiers": [
+                {
+                    "condition": "(!IncludeSession)",
+                    "exclude": [
+                        "Source/MyCelesteModSession.cs"
+                    ]
+                },
+                {
+                    "condition": "(!IncludeSettings)",
+                    "exclude": [
+                        "Source/MyCelesteModSettings.cs"
+                    ]
+                },
+                {
+                    "condition": "(!IncludeSaveData)",
+                    "exclude": [
+                        "Source/MyCelesteModSaveData.cs"
+                    ]
+                }
+            ]
+        }
+    ]
+}

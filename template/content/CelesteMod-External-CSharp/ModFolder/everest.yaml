@@ -1,0 +1,10 @@
+- Name: MyCelesteMod
+  Version: $(TemplateModInitialVersion)
+  DLL: Code/MyCelesteMod.dll
+  Dependencies:
+    - Name: EverestCore
+#if UseDotNet8
+      Version: 1.5577.0
+#else
+      Version: 1.4465.0
+#endif

@@ -1,0 +1,32 @@
+{
+    "$schema": "http://json.schemastore.org/dotnetcli.host",
+    "symbolInfo": {
+        "CelesteRootPath": {
+            "shortName": "c"
+        },
+        "IncludeSession": {
+            "shortName": "ss"
+        },
+        "IncludeSettings": {
+            "shortName": "st"
+        },
+        "IncludeSaveData": {
+            "shortName": "sd"
+        },
+        "ModInitialVersion": {
+            "shortName": "mv"
+        },
+        "UsePublicizer": {
+            "shortName": "up"
+        },
+        "UseAnalyzer": {
+            "shortName": "ua"
+        },
+        "IncludePublishToZipPSScript": {
+            "shortName": "ps"
+        },
+        "UseDotNet8": {
+            "shortName": "e8"
+        }
+    }
+}
